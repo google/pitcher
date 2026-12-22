@@ -1,0 +1,228 @@
+/**
+ * Copyright 2026 Google LLC
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     https://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+/**
+ * Pitcher Theme - Glassmorphism Design System
+ */
+
+:root {
+  --pitch-bg-primary: #090d16;
+  --pitch-bg-secondary: #0f172a;
+  --pitch-bg-card: rgba(15, 23, 42, 0.75);
+  --pitch-bg-card-hover: rgba(30, 41, 59, 0.85);
+  --pitch-bg-glass: rgba(255, 255, 255, 0.03);
+  --pitch-border-glass: rgba(255, 255, 255, 0.08);
+  --pitch-border-glow: rgba(56, 189, 248, 0.3);
+  
+  --pitch-text-primary: #f8fafc;
+  --pitch-text-secondary: #94a3b8;
+  --pitch-text-muted: #64748b;
+  --pitch-text-highlight: #38bdf8;
+
+  --pitch-accent-cyan: #06b6d4;
+  --pitch-accent-teal: #14b8a6;
+  --pitch-accent-blue: #3b82f6;
+  --pitch-accent-purple: #a855f7;
+  --pitch-accent-rose: #f43f5e;
+  --pitch-accent-amber: #f59e0b;
+  --pitch-accent-emerald: #10b981;
+
+  --pitch-font-sans: 'Google Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --pitch-font-mono: 'Google Sans Mono', 'Fira Code', Menlo, Monaco, Consolas, monospace;
+
+  --pitch-radius-sm: 8px;
+  --pitch-radius-md: 14px;
+  --pitch-radius-lg: 20px;
+  --pitch-radius-xl: 28px;
+
+  --pitch-shadow-glass: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+  --pitch-shadow-glow: 0 0 25px rgba(56, 189, 248, 0.15);
+  --pitch-shadow-glow-lg: 0 0 45px rgba(56, 189, 248, 0.25);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body, html {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: var(--pitch-bg-primary);
+  color: var(--pitch-text-primary);
+  font-family: var(--pitch-font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Ambient Radial Glow Background */
+.pitch-ambient-canvas {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background: 
+    radial-gradient(circle at 15% 20%, rgba(56, 189, 248, 0.08) 0%, transparent 40%),
+    radial-gradient(circle at 85% 80%, rgba(168, 85, 247, 0.08) 0%, transparent 45%),
+    radial-gradient(circle at 50% 50%, rgba(20, 184, 166, 0.04) 0%, transparent 60%);
+}
+
+/* Glass Card */
+.glass-panel {
+  background: var(--pitch-bg-card);
+  backdrop-filter: blur(28px) saturate(160%);
+  -webkit-backdrop-filter: blur(28px) saturate(160%);
+  border: 1px solid var(--pitch-border-glass);
+  border-radius: var(--pitch-radius-lg);
+  box-shadow: 0 12px 36px 0 rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.glass-panel:hover {
+  border-color: var(--pitch-border-glow);
+  box-shadow: 0 16px 48px 0 rgba(0, 0, 0, 0.5), var(--pitch-shadow-glow), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+/* Badges */
+.pitch-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  border: 1px solid transparent;
+}
+
+.pitch-badge-cyan {
+  background: rgba(6, 182, 212, 0.15);
+  color: #38bdf8;
+  border-color: rgba(6, 182, 212, 0.3);
+}
+
+.pitch-badge-purple {
+  background: rgba(168, 85, 247, 0.15);
+  color: #c084fc;
+  border-color: rgba(168, 85, 247, 0.3);
+}
+
+.pitch-badge-emerald {
+  background: rgba(16, 185, 129, 0.15);
+  color: #34d399;
+  border-color: rgba(16, 185, 129, 0.3);
+}
+
+.pitch-badge-rose {
+  background: rgba(244, 63, 94, 0.15);
+  color: #fb7185;
+  border-color: rgba(244, 63, 94, 0.3);
+}
+
+.pitch-badge-amber {
+  background: rgba(245, 158, 11, 0.15);
+  color: #fbbf24;
+  border-color: rgba(245, 158, 11, 0.3);
+}
+
+.pitch-badge-blue {
+  background: rgba(59, 130, 246, 0.15);
+  color: #60a5fa;
+  border-color: rgba(59, 130, 246, 0.3);
+}
+
+.pitch-badge-slate {
+  background: rgba(148, 163, 184, 0.15);
+  color: #94a3b8;
+  border-color: rgba(148, 163, 184, 0.3);
+}
+
+/* Pulsing Live Dot */
+.pulse-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: #10b981;
+  box-shadow: 0 0 10px #10b981;
+  animation: pulse-glow 2s infinite;
+}
+
+@keyframes pulse-glow {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(0.85); }
+}
+
+/* Typography Hierarchy */
+h1.slide-title {
+  font-size: 2.75rem;
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  background: linear-gradient(135deg, #ffffff 0%, #cbd5e1 60%, #94a3b8 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 0.5rem;
+}
+
+h2.slide-subtitle {
+  font-size: 1.35rem;
+  font-weight: 500;
+  color: var(--pitch-text-secondary);
+  line-height: 1.4;
+  margin-bottom: 1.75rem;
+}
+
+.gradient-text-cyan {
+  background: linear-gradient(135deg, #38bdf8 0%, #14b8a6 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.gradient-text-purple {
+  background: linear-gradient(135deg, #c084fc 0%, #f43f5e 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.gradient-text-gold {
+  background: linear-gradient(135deg, #fbbf24 0%, #f97316 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Standard Layout Grid Utilities */
+.pitch-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.25rem;
+}
+
+.pitch-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+}
+
+.pitch-grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.15rem;
+}
+

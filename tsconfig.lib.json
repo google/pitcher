@@ -1,0 +1,15 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "noEmit": false,
+    "declaration": true,
+    "emitDeclarationOnly": true,
+    "outDir": "dist/lib",
+    "rootDir": "core"
+  },
+  "include": ["core/**/*.ts"],
+  "exclude": [
+    "core/**/*.test.ts",
+    "core/**/*.spec.ts"
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "name": "@google/pitcher",
+  "version": "1.0.0",
+  "description": "Code-first, glassmorphic HTML5 presentation framework built on Lit 3 and TypeScript",
+  "type": "module",
+  "main": "./dist/lib/index.js",
+  "types": "./dist/lib/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/lib/index.d.ts",
+      "import": "./dist/lib/index.js"
+    },
+    "./styles/*.css": "./dist/styles/*.css",
+    "./package.json": "./package.json"
+  },
+  "sideEffects": true,
+  "files": [
+    "dist/lib",
+    "dist/styles",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/google/pitcher.git"
+  },
+  "homepage": "https://github.com/google/pitcher#readme",
+  "bugs": {
+    "url": "https://github.com/google/pitcher/issues"
+  },
+  "keywords": [
+    "presentations",
+    "slides",
+    "lit",
+    "web-components",
+    "typescript",
+    "presentation-framework"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "build:lib": "node --input-type=module -e \"import fs from 'node:fs'; fs.rmSync('dist/lib',{recursive:true,force:true}); fs.rmSync('dist/styles',{recursive:true,force:true});\" && tsc -p tsconfig.lib.json && vite build --config vite.config.lib.ts && node --input-type=module -e \"import fs from 'node:fs'; fs.cpSync('core/styles','dist/styles',{recursive:true,filter:(s)=>s==='core/styles'||s.endsWith('.css')});\"",
+    "prepublishOnly": "npm run build && npm run build:lib",
+    "preview": "vite preview"
+  },
+  "peerDependencies": {
+    "lit": "^3.2.0"
+  },
+  "devDependencies": {
+    "lit": "^3.2.0",
+    "typescript": "^5.6.0",
+    "vite": "^6.0.0"
+  },
+  "license": "Apache-2.0"
+}
